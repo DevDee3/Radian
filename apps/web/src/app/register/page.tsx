@@ -1,0 +1,49 @@
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { AuthFrame } from "@/components/dashboard/auth-frame";
+import { Button } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/form";
+import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
+
+const ROLES = [
+  { id: "issuer", title: "Asset issuer", text: "Register your organisation and assets, define eligibility, watch distribution." },
+  { id: "developer", title: "Fintech developer", text: "Register an app, get API keys, embed the SDK." },
+] as const;
+
+export default function Page() {
+  const router = useRouter();
+  const [role, setRole] = useState<"issuer" | "developer">("developer");
+  const [displayName, setName] = useState(""); const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null); const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); setBusy(true); setError(null);
+    try {
+      await api("/api/auth/register", { method: "POST", body: { email, password, role, displayName } });
+      await api("/api/auth/login", { method: "POST", body: { email, password } });
+      router.replace(`/dashboard/${role}`);
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not create account"); setBusy(false); }
+  }
+  return (
+    <AuthFrame title="Create your account" subtitle="Choose how you will use Radian.">
+      <form onSubmit={submit} className="space-y-4">
+        <div role="radiogroup" aria-label="Account type" className="grid gap-2">
+          {ROLES.map(r => (
+            <button key={r.id} type="button" role="radio" aria-checked={role === r.id} onClick={() => setRole(r.id)}
+              className={cn("cursor-pointer rounded-lg border p-3 text-left transition-colors", role === r.id ? "border-primary bg-primary/10" : "border-border hover:border-primary/50")}>
+              <span className="block text-sm font-medium">{r.title}</span><span className="block text-xs text-muted">{r.text}</span>
+            </button>
+          ))}
+        </div>
+        <Field label="Name" htmlFor="name"><Input id="name" required minLength={2} value={displayName} onChange={e => setName(e.target.value)} /></Field>
+        <Field label="Email" htmlFor="email"><Input id="email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></Field>
+        <Field label="Password" htmlFor="password" hint="At least 10 characters."><Input id="password" type="password" autoComplete="new-password" required minLength={10} value={password} onChange={e => setPassword(e.target.value)} /></Field>
+        {error && <p className="text-sm text-danger" role="alert">{error}</p>}
+        <Button type="submit" className="w-full" disabled={busy}>{busy ? "Creating…" : "Create account"}</Button>
+      </form>
+      <p className="mt-5 text-center text-sm text-muted">Already registered? <Link className="text-secondary hover:underline" href="/login">Sign in</Link></p>
+    </AuthFrame>
+  );
+}

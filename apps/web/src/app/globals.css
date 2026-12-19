@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Radian design system: institutional navy, electric blue, restrained cyan. */
+:root {
+  --background: #080D18;
+  --surface: #101827;
+  --surface-secondary: #151F31;
+  --primary: #527BFF;
+  --secondary: #39C6E6;
+  --text-primary: #F5F7FC;
+  --text-secondary: #929DB1;
+  --border: #243149;
+  --success: #3DD598;
+  --warning: #F5B94A;
+  --danger: #FF6B7A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-secondary);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius-card: 12px;
+}
+
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { background: var(--background); color: var(--text-primary); font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in srgb, var(--primary) 40%, transparent); }
+
+/* Subtle structural gradient, used sparingly on hero and auth surfaces. */
+.bg-hero {
+  background:
+    radial-gradient(900px 420px at 80% -10%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%),
+    radial-gradient(600px 300px at 10% 0%, color-mix(in srgb, var(--secondary) 9%, transparent), transparent 70%),
+    var(--background);
+}
+.glass { background: color-mix(in srgb, var(--surface) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); }
+.hairline { background-image: linear-gradient(to right, transparent, var(--border), transparent); height: 1px; }
+.grid-lines { background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%); opacity: .35; }
+
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-orbit { animation: orbit 60s linear infinite; transform-origin: center; transform-box: fill-box; }
+.animate-fade-up { animation: fade-up .5s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-orbit, .animate-fade-up { animation: none; } html { scroll-behavior: auto; } }
+
+:focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
