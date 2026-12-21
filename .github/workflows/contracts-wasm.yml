@@ -39,7 +39,7 @@ jobs:
         run: cargo test --locked
 
       - name: Install Stellar CLI
-        run: cargo install --locked stellar-cli
+        uses: stellar/stellar-cli@v0.0.0
 
       - name: Build optimized contract WASM
         run: stellar contract build --locked
