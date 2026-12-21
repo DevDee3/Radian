@@ -5,32 +5,33 @@ import { Wordmark } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { CodeBlock } from "@/components/dashboard/code-block";
 import { LiveStats } from "./live-stats";
+import { MobileNav } from "./mobile-nav";
 import { OrbitDiagram } from "./orbit";
+import { Reveal } from "./reveal";
 
 /** Each section carries an angle, the way a radian measures position around a circle. */
 export function Section({ id, angle, title, lead, children }: { id: string; angle: string; title: string; lead?: string; children: ReactNode }) {
   return (
     <section id={id} className="scroll-mt-20 border-t border-border py-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <Reveal><div className="mx-auto max-w-6xl px-5 sm:px-8">
         <p className="mb-3 font-mono text-xs tracking-widest text-secondary">θ = {angle}</p>
         <h2 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
         {lead && <p className="mt-4 max-w-2xl text-base text-muted">{lead}</p>}
         <div className="mt-10">{children}</div>
-      </div>
+      </div></Reveal>
     </section>
   );
 }
 
 export function Nav() {
-  const links = [["Problem", "#problem"], ["How it works", "#how"], ["Capabilities", "#capabilities"], ["Developers", "#developers"], ["Security", "#security"]];
+  const links = [["Problem", "#problem"], ["How it works", "#how"], ["Capabilities", "#capabilities"], ["Developers", "#developers"], ["Security", "#security"]] as const;
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Link href="/" aria-label="Radian home"><Wordmark /></Link>
         <nav aria-label="Primary" className="hidden items-center gap-6 text-sm text-muted md:flex">{links.map(([l, h]) => <a key={h} href={h} className="hover:text-foreground">{l}</a>)}<Link href="/docs" className="hover:text-foreground">Docs</Link></nav>
-        <div className="flex items-center gap-2"><Button asChild variant="ghost" size="sm"><Link href="/login">Sign in</Link></Button><Button asChild size="sm"><Link href="/demo">Live demo</Link></Button></div>
+        <div className="flex items-center gap-2"><Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex"><Link href="/login">Sign in</Link></Button><Button asChild size="sm" className="hidden sm:inline-flex"><Link href="/demo">Live demo</Link></Button><MobileNav links={links} /></div>
       </div>
-      <nav aria-label="Sections" className="flex gap-5 overflow-x-auto border-t border-border px-5 py-2 text-sm text-muted md:hidden">{links.map(([l, h]) => <a key={h} href={h} className="whitespace-nowrap">{l}</a>)}<Link href="/docs" className="whitespace-nowrap">Docs</Link></nav>
     </header>
   );
 }
@@ -40,7 +41,7 @@ export function Hero() {
     <div className="bg-hero relative overflow-hidden">
       <div className="grid-lines pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.15fr_1fr]">
-        <div>
+        <Reveal>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1 text-xs text-muted"><span className="h-1.5 w-1.5 rounded-full bg-secondary" />Distribution infrastructure on Stellar Testnet</p>
           <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Tokenized Assets. Everywhere They Need to Be.</h1>
           <p className="mt-6 max-w-xl text-lg text-muted">One integration to connect financial applications with tokenized assets on Stellar. Discover, integrate and distribute through a unified infrastructure layer.</p>
@@ -48,8 +49,8 @@ export function Hero() {
             <Button asChild size="lg"><a href="#how">Explore Infrastructure <ArrowRight className="h-4 w-4" /></a></Button>
             <Button asChild size="lg" variant="secondary"><Link href="/docs"><BookOpen className="h-4 w-4" />Read Documentation</Link></Button>
           </div>
-        </div>
-        <OrbitDiagram className="mx-auto w-full max-w-md" />
+        </Reveal>
+        <Reveal delay={120}><OrbitDiagram className="mx-auto w-full max-w-md" /></Reveal>
       </div>
     </div>
   );
@@ -162,11 +163,11 @@ export function Security() {
 export function DocsCta() {
   return (
     <section className="border-t border-border bg-hero py-20">
-      <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+      <Reveal><div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Start with the documentation</h2>
         <p className="mt-4 text-muted">API reference, SDK components, the subscription lifecycle and how to run your own deployment.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3"><Button asChild size="lg"><Link href="/docs">Read Documentation</Link></Button><Button asChild size="lg" variant="secondary"><Link href="/register">Create an account</Link></Button></div>
-      </div>
+      </div></Reveal>
     </section>
   );
 }

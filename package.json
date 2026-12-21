@@ -11,7 +11,7 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "db:migrate": "node scripts/migrate.mjs",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "db:seed": "pnpm --filter @radian/web seed",
     "demo:asset": "node scripts/setup-demo-asset.mjs --write",
     "contracts:test": "cargo test --manifest-path contracts/Cargo.toml",

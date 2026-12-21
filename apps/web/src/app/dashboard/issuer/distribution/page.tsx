@@ -7,13 +7,14 @@ import { AnchorButton, StatusSelect } from "@/components/issuer/asset-actions";
 import type { MyAsset } from "@/components/issuer/types";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/state";
+import { Button } from "@/components/ui/button";
 import { Table, TableWrap, Td, Th } from "@/components/ui/table";
 
 function Body() {
   const { data, error, reload } = useApi<MyAsset[]>("/api/v1/assets?scope=mine&limit=100");
   if (error) return <ErrorState message={error} onRetry={reload} />;
   if (!data) return <Skeleton className="h-48" />;
-  if (!data.length) return <EmptyState title="Nothing to distribute yet">Register an asset first.</EmptyState>;
+  if (!data.length) return <EmptyState title="Nothing to distribute yet" action={<Button asChild><Link href="/dashboard/issuer/register">Register an asset</Link></Button>}>Register an asset first, then choose when applications can discover and subscribe to it.</EmptyState>;
   const active = data.filter(a => a.distribution_status === "active").length;
   return (
     <>

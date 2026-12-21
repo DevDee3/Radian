@@ -50,6 +50,10 @@ pnpm contracts:deploy    # cargo test, build, deploy + initialise both contracts
 
 Then restart, sign in as the demo issuer, open **Distribution** and press **Anchor on Soroban**, and subscribe from `/demo` with a Testnet wallet. Full detail is at `/docs/self-hosting`.
 
+### Contract build artifacts
+
+Every push runs [the contract workflow](.github/workflows/contracts-wasm.yml), tests both Soroban contracts, builds their optimized `.wasm` files and uploads them to the workflow run as `radian-contracts-wasm-<commit>`. The build does not create `RADIAN_REGISTRY_CONTRACT_ID` or `RADIAN_DISTRIBUTION_CONTRACT_ID`: those values are network-specific and are written by `pnpm contracts:deploy` after the WASM is deployed and initialized on Stellar Testnet.
+
 ## Checks
 
 ```bash

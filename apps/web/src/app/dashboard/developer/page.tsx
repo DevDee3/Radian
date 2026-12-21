@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ComponentType } from "react";
+import { ArrowRight, Code2, KeyRound, Plus } from "lucide-react";
 import { api } from "@/lib/api";
 import { PageHeader, StatCard } from "@/components/dashboard/shell";
 import { Button } from "@/components/ui/button";
@@ -49,6 +50,14 @@ export default function Overview() {
       {!error && state && state.apps.length === 0 && <NoApps />}
       {!error && (!state || state.apps.length > 0) && (
         <div className="space-y-6">
+          <Card className="overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-surface to-surface">
+            <CardHeader><CardTitle>Build your integration</CardTitle><p className="text-sm text-muted">Set up an application, create a key, then use the SDK guide to connect it.</p></CardHeader>
+            <CardContent className="grid gap-2 sm:grid-cols-3">
+              <QuickAction href="/dashboard/developer/applications" icon={Plus} title="Create an application" description="Register a fintech app" />
+              <QuickAction href="/dashboard/developer/keys" icon={KeyRound} title="Create an API key" description="Allow your app to call Radian" />
+              <QuickAction href="/dashboard/developer/sdk" icon={Code2} title="Open SDK integration" description="Copy the embed steps" />
+            </CardContent>
+          </Card>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <StatCard label="Applications" value={state?.apps.length ?? 0} loading={!state} />
             <StatCard label="API requests" value={t.api_requests ?? 0} hint={`${t.api_requests_24h ?? 0} in the last 24h`} loading={!state} />
@@ -89,4 +98,11 @@ export default function Overview() {
       )}
     </>
   );
+}
+
+function QuickAction({ href, icon: Icon, title, description }: { href: string; icon: ComponentType<{ className?: string }>; title: string; description: string }) {
+  return <Link href={href} className="group rounded-lg border border-border/80 bg-surface/70 p-3 transition-colors hover:border-primary/60 hover:bg-surface-2">
+    <div className="flex items-center justify-between"><Icon className="h-4 w-4 text-primary" /><ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" /></div>
+    <p className="mt-3 text-sm font-medium">{title}</p><p className="mt-0.5 text-xs text-muted">{description}</p>
+  </Link>;
 }

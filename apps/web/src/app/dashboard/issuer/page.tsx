@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BarChart3, PackagePlus, Send, Undo2 } from "lucide-react";
 import { useApi } from "@/lib/api";
 import { PageHeader, StatCard } from "@/components/dashboard/shell";
 import { OrgGate } from "@/components/issuer/org-gate";
@@ -19,6 +19,15 @@ function Body({ orgName }: { orgName: string }) {
       <PageHeader title="Overview" description={`${orgName}: how your registered assets are being distributed.`}
         actions={<Button asChild><Link href="/dashboard/issuer/register">Register asset</Link></Button>} />
       {error && <ErrorState message={error} onRetry={reload} />}
+      <Card className="mb-6 overflow-hidden border-primary/25 bg-gradient-to-br from-primary/10 via-surface to-surface">
+        <CardHeader><CardTitle>What would you like to do?</CardTitle><p className="text-sm text-muted">Move from setup to distribution with a few focused actions.</p></CardHeader>
+        <CardContent className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <QuickAction href="/dashboard/issuer/register" icon={PackagePlus} title="Register an asset" description="Add an existing Stellar asset" />
+          <QuickAction href="/dashboard/issuer/distribution" icon={Send} title="Open distribution" description="Choose what apps can discover" />
+          <QuickAction href="/dashboard/issuer/redemptions" icon={Undo2} title="Review redemptions" description="See investor requests" />
+          <QuickAction href="/dashboard/issuer/analytics" icon={BarChart3} title="View analytics" description="Inspect confirmed activity" />
+        </CardContent>
+      </Card>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Registered assets" value={t?.registered_assets} loading={loading && !t} />
         <StatCard label="Distribution volume" loading={loading && !t} hint="Confirmed subscriptions only"
@@ -42,5 +51,12 @@ function Body({ orgName }: { orgName: string }) {
       </div>
     </>
   );
+}
+
+function QuickAction({ href, icon: Icon, title, description }: { href: string; icon: typeof PackagePlus; title: string; description: string }) {
+  return <Link href={href} className="group rounded-lg border border-border/80 bg-surface/70 p-3 transition-colors hover:border-primary/60 hover:bg-surface-2">
+    <div className="flex items-center justify-between"><Icon className="h-4 w-4 text-primary" /><ArrowRight className="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" /></div>
+    <p className="mt-3 text-sm font-medium">{title}</p><p className="mt-0.5 text-xs text-muted">{description}</p>
+  </Link>;
 }
 export default function IssuerOverview() { return <OrgGate>{org => <Body orgName={org.name} />}</OrgGate>; }
