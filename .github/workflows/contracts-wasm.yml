@@ -39,7 +39,10 @@ jobs:
         run: cargo test --locked
 
       - name: Install Stellar CLI
-        uses: stellar/stellar-cli@v0.0.0
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/stellar/stellar-cli/raw/main/install.sh | sh -s -- --dir="$RUNNER_TEMP/stellar-cli"
+          echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
 
       - name: Build optimized contract WASM
         run: stellar contract build --locked
