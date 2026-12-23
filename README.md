@@ -25,17 +25,27 @@ db/migrations       Postgres schema (RLS enabled on every table)
 scripts             migrate, demo-asset setup, contract deploy
 ```
 
+More focused documentation:
+
+- [`contracts/README.md`](contracts/README.md): build, test, download, deploy and configure the Soroban contracts.
+- [`packages/sdk/README.md`](packages/sdk/README.md): embed Radian in a fintech application.
+- [`/docs/self-hosting`](apps/web/src/app/docs/self-hosting/page.tsx): in-product self-hosting and Testnet walkthrough.
+- [`/docs/contracts`](apps/web/src/app/docs/contracts/page.tsx): contract functions, authorization, errors and events.
+
 ## Run it
 
 Requirements: Node 22.12+, pnpm 10, Postgres 14+. Rust + the Stellar CLI are needed only for the contracts.
 
 ```bash
 pnpm install
-cp .env.example .env.local        # fill API_KEY_PEPPER and SESSION_SECRET: openssl rand -hex 32
+cp .env.example .env.local        # Windows: Copy-Item .env.example .env.local
+# fill API_KEY_PEPPER and SESSION_SECRET: openssl rand -hex 32
 pnpm db:migrate
 pnpm db:seed                      # demo issuer + developer accounts and a publishable key
 pnpm dev                          # http://localhost:3000
 ```
+
+`DATABASE_URL` is loaded from the root `.env.local` by both migration and seed commands. Remote Postgres hosts automatically use TLS; local hosts remain non-SSL. The seed step requires the demo Stellar account values created by `pnpm demo:asset`.
 
 Put the printed publishable key in `NEXT_PUBLIC_DEMO_RADIAN_KEY` and add `http://localhost:3000` to that app's allowed origins. Mobile wallets connect through WalletConnect via Stellar Wallets Kit.
 
@@ -47,6 +57,8 @@ These steps need network access to Stellar Testnet and were **not** executed in 
 pnpm demo:asset          # friendbot-funds issuer/distributor/treasury, mints RDNDEMO, writes .env.local
 pnpm contracts:deploy    # cargo test, build, deploy + initialise both contracts, writes IDs to .env.local
 ```
+
+If you are using WASM files built by GitHub Actions instead, download the workflow artifact and follow [`contracts/README.md`](contracts/README.md#deploy-to-stellar-testnet). Building WASM alone does not create contract IDs; deployment and initialization do.
 
 Then restart, sign in as the demo issuer, open **Distribution** and press **Anchor on Soroban**, and subscribe from `/demo` with a Testnet wallet. Full detail is at `/docs/self-hosting`.
 
