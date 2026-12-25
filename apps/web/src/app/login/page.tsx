@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Chrome, Eye, EyeOff } from "lucide-react";
 
 import { AuthFrame } from "@/components/dashboard/auth-frame";
 import { Button } from "@/components/ui/button";
@@ -11,7 +11,9 @@ import { api } from "@/lib/api";
 
 function LoginForm() {
   const router = useRouter();
-  const next = useSearchParams().get("next");
+  const params = useSearchParams();
+  const next = params.get("next");
+  const googleError = params.get("error");
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null); const [busy, setBusy] = useState(false);
@@ -30,6 +32,9 @@ function LoginForm() {
         {error && <p className="text-sm text-danger" role="alert">{error}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
       </form>
+      <div className="my-5 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
+      <Button asChild variant="secondary" className="w-full"><a href="/api/auth/google/start"><Chrome className="h-4 w-4" />Continue with Google</a></Button>
+      {googleError && <p className="mt-3 text-sm text-danger" role="alert">{googleError === "google_not_configured" ? "Google sign-in is not configured yet." : googleError}</p>}
       <p className="mt-5 text-center text-sm text-muted">New to Radian? <Link className="text-secondary hover:underline" href="/register">Create an account</Link></p>
     </AuthFrame>
   );

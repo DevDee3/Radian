@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Check, Eye, EyeOff } from "lucide-react";
+import { Check, Chrome, Eye, EyeOff } from "lucide-react";
 import { AuthFrame } from "@/components/dashboard/auth-frame";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
@@ -45,6 +45,8 @@ export default function Page() {
         {error && <p className="text-sm text-danger" role="alert">{error}</p>}
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "Creating…" : "Create account"}</Button>
       </form>
+      <div className="my-5 flex items-center gap-3 text-xs text-muted"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
+      <Button asChild variant="secondary" className="w-full"><a href={`/api/auth/google/start?role=${role}`}><Chrome className="h-4 w-4" />Create with Google</a></Button>
       <p className="mt-5 text-center text-sm text-muted">Already registered? <Link className="text-secondary hover:underline" href="/login">Sign in</Link></p>
     </AuthFrame>
   );
